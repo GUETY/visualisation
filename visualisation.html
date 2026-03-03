@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maîtriser le choix des outils de visualisation</title>
+
+    <style>
+        :root {
+            --primary: #1f3c88;
+            --secondary: #f4f6f9;
+            --accent: #ff6b6b;
+            --text: #333;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--secondary);
+            color: var(--text);
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        nav h3 { color: var(--primary); }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        nav ul li a:hover { color: var(--accent); }
+
+        .slide {
+            padding: 120px 10% 80px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide:nth-child(even) { background-color: white; }
+        .slide:nth-child(odd) { background-color: #eef1f7; }
+
+        h1 { font-size: 44px; color: var(--primary); margin-bottom: 20px; }
+        h2 { font-size: 34px; color: var(--primary); margin-bottom: 20px; }
+
+        ul { font-size: 19px; line-height: 1.7; margin-left: 20px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th { background-color: var(--primary); color: white; }
+
+        .highlight { color: var(--accent); font-weight: bold; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 28px; }
+            h2 { font-size: 24px; }
+            ul, table { font-size: 15px; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h3>Chart.js & Plotly</h3>
+    <ul>
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#chartjs">Chart.js</a></li>
+        <li><a href="#plotly">Plotly</a></li>
+        <li><a href="#comparatif">Comparatif</a></li>
+        <li><a href="#decision">Décision</a></li>
+    </ul>
+</nav>
+
+<section class="slide" id="titre">
+    <h1>Maîtriser le choix des outils de visualisation :</h1>
+    <p style="font-size:22px;">Analyse de Chart.js et Plotly</p>
+</section>
+
+<section class="slide" id="sommaire">
+    <h2>Sommaire</h2>
+    <ul>
+        <li>Introduction : L'importance du choix</li>
+        <li>Chart.js : La simplicité web</li>
+        <li>Plotly : L'analyse interactive avancée</li>
+        <li>Analyse Comparative : Performance & Architecture</li>
+        <li>Guide de Décision : Quel outil pour quel projet ?</li>
+        <li>Conclusion & Questions</li>
+    </ul>
+</section>
+
+<section class="slide" id="intro">
+    <h2>Introduction</h2>
+    <p><span class="highlight">Le concept :</span> La visualisation est le "cerveau visuel" d’une application data.</p>
+    <br>
+    <p><span class="highlight">L'enjeu :</span> Un mauvais choix peut limiter l’interactivité ou la capacité d’analyse avancée.</p>
+    <br>
+    <p><span class="highlight">Deux approches :</span></p>
+    <ul>
+        <li>Visualisation Web légère (Chart.js)</li>
+        <li>Exploration scientifique interactive (Plotly)</li>
+    </ul>
+</section>
+
+<section class="slide" id="chartjs">
+    <h2>Chart.js – La Simplicité Performante</h2>
+    <p><strong>Nature :</strong> Bibliothèque JavaScript de visualisation pour le navigateur.</p>
+    <br>
+    <p><strong>Points Forts :</strong></p>
+    <ul>
+        <li>Intégration rapide via CDN</li>
+        <li>Léger et rapide</li>
+        <li>Graphiques standards efficaces</li>
+        <li>Idéal pour dashboards web</li>
+    </ul>
+    <br>
+    <p><strong>Cas d’usage :</strong> Sites web, tableaux de bord d’entreprise, applications front-end.</p>
+</section>
+
+<section class="slide" id="plotly">
+    <h2>Plotly – L’Exploration Interactive</h2>
+    <p><strong>Nature :</strong> Écosystème multi-langages pour l’analyse et la visualisation interactive.</p>
+    <br>
+    <p><strong>Points Forts :</strong></p>
+    <ul>
+        <li>Graphiques interactifs (zoom, filtre, hover)</li>
+        <li>Compatible Python, R, JavaScript</li>
+        <li>Création d’applications analytiques</li>
+        <li>Scalabilité pour projets data avancés</li>
+    </ul>
+    <br>
+    <p><strong>Cas d’usage :</strong> Data science, recherche, big data, analytique temps réel.</p>
+</section>
+
+<section class="slide" id="comparatif">
+    <h2>Analyse Comparative</h2>
+    <table>
+        <tr>
+            <th>Critère</th>
+            <th>Chart.js</th>
+            <th>Plotly</th>
+        </tr>
+        <tr>
+            <td>Architecture</td>
+            <td>Front-end JavaScript</td>
+            <td>Multi-langages</td>
+        </tr>
+        <tr>
+            <td>Interactivité</td>
+            <td>Basique</td>
+            <td>Avancée</td>
+        </tr>
+        <tr>
+            <td>Analyse de données</td>
+            <td>Limitée</td>
+            <td>Très développée</td>
+        </tr>
+        <tr>
+            <td>Performance</td>
+            <td>Optimisée web</td>
+            <td>Optimisée exploration</td>
+        </tr>
+    </table>
+</section>
+
+<section class="slide" id="decision">
+    <h2>Guide de Décision (Le Verdict)</h2>
+    <ul>
+        <li><strong>Choisir Chart.js si :</strong> Vous avez besoin d’une visualisation simple, rapide et intégrée à un site web.</li>
+        <li><strong>Choisir Plotly si :</strong> Vous analysez des données complexes et souhaitez une interactivité avancée.</li>
+    </ul>
+</section>
+
+<section class="slide" id="conclusion">
+    <h2>Conclusion & Questions</h2>
+    <p><strong>Synthèse :</strong> Le choix dépend des contraintes techniques et des objectifs analytiques.</p>
+    <br>
+    <p><strong>Questions types :</strong></p>
+    <ul>
+        <li>Peut-on combiner les deux outils ? (Oui, dans des projets hybrides).</li>
+        <li>Plotly est-il adapté aux petites applications ? (Oui, mais peut être surdimensionné).</li>
+    </ul>
+</section>
+
+</body>
+</html>
